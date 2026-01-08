@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@model List<Crud>
+
+<div class="container-fluid mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">All Book`s Record</h5>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-bordered table-striped table-hover text-center align-middle w-100">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Price</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                   
+                        @foreach(var p in Model)
+                        {
+                        <tr>
+                            <td>@p.Name</td>
+                            <td>@p.Price</td>
+                            <td>
+                                <img src="~/Crud_Img/@p.Image" width="60">
+                            </td>
+                            <td>
+                                <a class="btn btn-sm btn-primary" asp-controller="Home" asp-action="BookEdit" asp-route-id="@p.Id">Edit</a>
+                                <a class="btn btn-sm btn-warning" asp-controller="Home" asp-action="BookDetail" asp-route-id="@p.Id">Detail</a>
+                                <a class="btn btn-sm btn-danger" href="@Url.Action("BookDeletePermission", "Home", new { id = @p.Id })">Delete</a>
+                            </td>
+                        </tr>
+                        }
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Add Books";
+}
+
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Add New Record</h5>
+        </div>
+
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Book Name</label>
+                        <input name="Name" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Author</label>
+                        <input name="Author" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="Description" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Price</label>
+                        <input name="Price" type="number" class="form-control" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Image</label>
+                        <input name="Image" type="file" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-dark">Save</button>
+                    <a class="btn btn-secondary" asp-controller="Home" asp-action="Index">Back</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
